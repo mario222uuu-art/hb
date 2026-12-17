@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, бабушка!</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7e2 100%);
+            color: #2d3748;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            color: #b83280;
+            margin-bottom: 15px;
+        }
+        .message {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .card p {
+            margin: 12px 0 5px;
+            font-size: 1.05rem;
+            color: #4a5568;
+        }
+        .btn {
+            background: #d53f8c;
+            color: white;
+            border: none;
+            padding: 18px 36px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(213, 63, 140, 0.4);
+            margin-bottom: 60px;
+            transition: transform 0.2s;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .confetti {
+            position: fixed;
+            top: -20px;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>С Днём Рождения, любимая бабушка! 💐</h1>
+        <div class="message">
+            Дорогая бабушка! Поздравляю тебя с твоим днём! Желаю крепкого здоровья, 
+            тепла, улыбок и много-много счастливых моментов. Мы тебя очень сильно любим!
+        </div>
+    </div>
+
+    <div class="gallery">
+        <div class="card">
+            <img src="img/1.jpg" alt="Фото 1">
+            <p>Самая добрая и заботливая</p>
+        </div>
+        <div class="card">
+            <img src="img/2.jpg" alt="Фото 2">
+            <p>Наши тёплые воспоминания</p>
+        </div>
+        <div class="card">
+            <img src="img/3.jpg" alt="Фото 3">
+            <p>Всегда рядом и поддержишь</p>
+        </div>
+        <div class="card">
+            <img src="img/4.jpg" alt="Фото 4">
+            <p>Самая лучшая бабушка на свете</p>
+        </div>
+        <div class="card">
+            <img src="img/5.jpg" alt="Фото 5">
+            <p>Твоя улыбка согревает нас</p>
+        </div>
+        <div class="card">
+            <img src="img/6.jpg" alt="Фото 6">
+            <p>Счастливые моменты вместе</p>
+        </div>
+        <div class="card">
+            <img src="img/7.jpg" alt="Фото 7">
+            <p>Крепкого здоровья и радости</p>
+        </div>
+        <div class="card">
+            <img src="img/8.jpg" alt="Фото 8"><p>Очень сильно тебя любим!</p>
+        </div>
+    </div>
+
+    <button class="btn" onclick="celebrate()">🎉 Нажми для салюта!</button>
+
+    <script>
+        function celebrate() {
+            const items = ['🎉', '💐', '❤️', '✨', '🌸', '🎂'];
+            for (let i = 0; i < 45; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.innerText = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4000);
+            }
+        }
+    </script>
+</body>
+</html>
